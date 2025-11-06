@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="padding_layar_utama">20dp</dimen>
+    <dimen name="spacing_antar_item_medium">20dp</dimen>
+    <dimen name="spacing_antar_item_kecil">8dp</dimen>
+    <dimen name="spacing_vertical_besar">50dp</dimen>
+    <dimen name="spacing_logo_nama_splash">100dp</dimen>
+    <dimen name="tinggi_tombol_default">50dp</dimen>
+    <dimen name="corner_radius_default">8dp</dimen>
+
+    <dimen name="text_size_header_layar">20sp</dimen>
+    <dimen name="text_size_splash_selamat_datang">28sp</dimen>
+    <dimen name="text_size_splash_card_lst">40sp</dimen>
+    <dimen name="text_size_splash_mobile_app">16sp</dimen>
+    <dimen name="text_size_nama_nim">18sp</dimen>
+    <dimen name="text_size_label_input">16sp</dimen>
+    <dimen name="text_size_radio_button">16sp</dimen>
+    <dimen name="text_size_tombol">18sp</dimen>
+</resources>
