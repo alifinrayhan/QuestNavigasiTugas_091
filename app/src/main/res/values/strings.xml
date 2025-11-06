@@ -1,0 +1,33 @@
+<resources>
+    <string name="app_name">Aplikasi Pendaftaran</string>
+
+    <string name="splash_selamat_datang">Selamat Datang</string>
+    <string name="splash_app_title_card_lst">CARD-LST</string>
+    <string name="splash_app_subtitle_mobile_app">MOBILE APP 2022</string>
+    <string name="splash_nama">Pascal Pahlevi Pasha</string>
+    <string name="splash_nim">20250140001</string>
+    <string name="button_submit">Submit</string>
+    <string name="deskripsi_logo">Logo Aplikasi Pendaftaran</string>
+
+    <string name="header_formulir_pendaftaran">Formulir Pendaftaran</string>
+
+    <string name="label_nama_lengkap">NAMA LENGKAP</string>
+    <string name="hint_nama_lengkap">Isian nama lengkap</string>
+
+    <string name="label_jenis_kelamin">JENIS KELAMIN</string>
+    <string name="radio_laki_laki">Laki-laki</string>
+    <string name="radio_perempuan">Perempuan</string>
+
+    <string name="label_status_perkawinan">STATUS PERKAWINAN</string>
+    <string name="radio_janda">Janda</string>
+    <string name="radio_lajang">Lajang</string>
+    <string name="radio_duda">Duda</string>
+
+    <string name="label_alamat">ALAMAT</string>
+    <string name="hint_alamat">Alamat</string>
+
+    <string name="header_list_peserta">List Daftar Peserta</string>
+    <string name="button_beranda">Beranda</string>
+    <string name="button_formulir_pendaftaran">Formulir Pendaftaran</string>
+    <string name="validasi_semua_kolom_harus_diisi">Semua kolom harus diisi!</string>
+</resources>
