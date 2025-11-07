@@ -8,7 +8,10 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
@@ -29,6 +32,7 @@ import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import com.example.questnavigastugas_091.R
+import kotlinx.coroutines.launch
 
 
 @Composable
@@ -122,7 +126,7 @@ fun FormulirIsian(onDataSubmitted: (DataPeserta)-> Unit){
                 }
                 Spacer(Modifier.height(spacingMedium))
 
-
+                // --- ALAMAT ---
                 Text(stringResource(R.string.label_alamat), fontWeight = FontWeight.Bold, fontSize = textSizeLabel.value.sp)
                 Spacer(Modifier.height(spacingKecil))
                 TextField(
@@ -136,8 +140,43 @@ fun FormulirIsian(onDataSubmitted: (DataPeserta)-> Unit){
                         unfocusedContainerColor = Color.White,
                         focusedIndicatorColor = Color.Black,
                         unfocusedIndicatorColor = Color.LightGray,
-                        cursorColor = PrimaryUngu
+                        cursorColor = Color.Red
                     )
                 )
                 Spacer(Modifier.height(spacingMedium)) // Tambahkan spasi 20dp
+
+
+                Button(
+                    onClick = {
+                        if (namaLengkap.isBlank() || alamat.isBlank()) {
+                            scope.launch {
+                                snackbarHostState.showSnackbar(stringResource(R.string.validasi_semua_kolom_harus_diisi))
+                            }
+                        } else {
+                            val data = DataPeserta(
+                                namaLengkap = namaLengkap,
+                                jenisKelamin = jenisKelamin,
+                                statusPerkawinan = statusPerkawinan,
+                                alamat = alamat
+                            )
+                            onDataSubmitted(data)
+                        }
+                    },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(dimensionResource(R.dimen.tinggi_tombol_default)),
+                    colors = ButtonDefaults.buttonColors(containerColor = Color.Blue),
+                    shape = RoundedCornerShape(cornerRadius)
+                ) {
+                    Text(
+                        stringResource(R.string.button_submit),
+                        fontSize = dimensionResource(R.dimen.text_size_tombol).value.sp,
+                        color = Color.White,
+                        fontWeight = FontWeight.SemiBold
+                    )
+                }
+            }
+        }
+    )
+}
 
