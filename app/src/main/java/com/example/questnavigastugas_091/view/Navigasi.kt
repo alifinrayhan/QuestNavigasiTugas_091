@@ -4,6 +4,7 @@ import android.window.SplashScreen
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
@@ -40,5 +41,24 @@ fun DataApp() {
                 }
             )
         }
+    }   composable(Destinasi.FORMULIR) {
+        FormulirIsian(
+            onDataSubmitted = {data ->
+                pesertaData = data
+                navController.navigate(Destinasi.DETAIL)
+            }
+        )
+    }
+    composable(Destinasi.DETAIL) {
+        TampilData(
+            data = pesertaData,
+            onNavigasiBeranda = {
+                navController.popBackStack(Destinasi.SPLASH, inclusive = true)
+                navController.navigate(Destinasi.SPLASH)
+            },
+            onNavigasiFormulir = {
+                navController.popBackStack()
+            }
+        )
     }
 }
