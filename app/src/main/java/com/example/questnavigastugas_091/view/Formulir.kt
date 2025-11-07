@@ -106,3 +106,19 @@ fun FormulirIsian(onDataSubmitted: (DataPeserta)-> Unit){
                 }
                 Spacer(Modifier.height(spacingMedium))
 
+                
+                Text(stringResource(R.string.label_status_perkawinan), fontWeight = FontWeight.Bold, fontSize = textSizeLabel.value.sp)
+                Spacer(Modifier.height(spacingKecil))
+                Column(Modifier.fillMaxWidth()) {
+                    statusPerkawinanOptions.forEach { text ->
+                        RadioOptionItem(
+                            text = text,
+                            selected = (text == statusPerkawinan),
+                            onSelect = { statusPerkawinan = text },
+                            primaryColor = Color.Red,
+                            fontSize = dimensionResource(R.dimen.text_size_radio_button).value.sp
+                        )
+                    }
+                }
+                Spacer(Modifier.height(spacingMedium))
+
