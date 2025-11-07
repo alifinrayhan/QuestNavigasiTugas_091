@@ -19,4 +19,15 @@ object Destinasi {
     const val FORMULIR = "formulir"
     const val DETAIL = "detail"
 }
+@Composable
+fun DataApp() {
+    val navController = rememberNavController()
+    var pesertaData by remember {mutableStateOf(DataPeserta())}
 
+    NavHost(
+        navController = navController,
+        startDestination = Destinasi.SPLASH
+    ) {
+        composable(Destinasi.)
+    }
+}
