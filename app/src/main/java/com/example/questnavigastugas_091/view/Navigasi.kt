@@ -14,3 +14,9 @@ data class DataPeserta(
     val alamat: String = ""
 )
 
+object Destinasi {
+    const val SPLASH = "splash"
+    const val FORMULIR = "formulir"
+    const val DETAIL = "detail"
+}
+
