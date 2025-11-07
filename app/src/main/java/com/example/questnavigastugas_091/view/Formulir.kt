@@ -106,7 +106,7 @@ fun FormulirIsian(onDataSubmitted: (DataPeserta)-> Unit){
                 }
                 Spacer(Modifier.height(spacingMedium))
 
-                
+                // --- STATUS PERKAWINAN ---
                 Text(stringResource(R.string.label_status_perkawinan), fontWeight = FontWeight.Bold, fontSize = textSizeLabel.value.sp)
                 Spacer(Modifier.height(spacingKecil))
                 Column(Modifier.fillMaxWidth()) {
@@ -121,4 +121,23 @@ fun FormulirIsian(onDataSubmitted: (DataPeserta)-> Unit){
                     }
                 }
                 Spacer(Modifier.height(spacingMedium))
+
+
+                Text(stringResource(R.string.label_alamat), fontWeight = FontWeight.Bold, fontSize = textSizeLabel.value.sp)
+                Spacer(Modifier.height(spacingKecil))
+                TextField(
+                    value = alamat,
+                    onValueChange = { alamat = it },
+                    placeholder = { Text(stringResource(R.string.hint_alamat), color = Color.LightGray) },
+                    modifier = Modifier.fillMaxWidth(),
+                    singleLine = true,
+                    colors = TextFieldDefaults.colors(
+                        focusedContainerColor = Color.White,
+                        unfocusedContainerColor = Color.White,
+                        focusedIndicatorColor = Color.Black,
+                        unfocusedIndicatorColor = Color.LightGray,
+                        cursorColor = PrimaryUngu
+                    )
+                )
+                Spacer(Modifier.height(spacingMedium)) // Tambahkan spasi 20dp
 
