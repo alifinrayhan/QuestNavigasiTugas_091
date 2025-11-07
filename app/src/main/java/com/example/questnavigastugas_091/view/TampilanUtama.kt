@@ -1,14 +1,27 @@
 package com.example.questnavigastugas_091.view
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.wrapContentSize
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.dimensionResource
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
 import com.example.questnavigastugas_091.R
 
 @Composable
@@ -29,7 +42,26 @@ fun TampilanUtama(onNavigate: () -> Unit) {
                 verticalArrangement = Arrangement.Center
 
             ){
+                Text(
+                    text = stringResource(R.string.splash_selamat_datang),
+                    fontSize = dimensionResource(R.dimen.text_size_splash_selamat_datang).value.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    color = Color.Black
+                )
+                Spacer(modifier = Modifier.height(spacingBesar))
 
+                Card(
+                    modifier = Modifier.wrapContentSize(),
+                    shape = RoundedCornerShape(cornerRadius),
+                    colors = CardDefaults.cardColors(containerColor = Color.Green.copy(alpha = 0.5f))
+
+                ){
+                    Image(
+                        painter = painterResource(id = R.drawable.logo),
+                        contentDescription = stringResource(R.string.deskripsi_logo),
+
+                    )
+                }
             }
         }
     )
