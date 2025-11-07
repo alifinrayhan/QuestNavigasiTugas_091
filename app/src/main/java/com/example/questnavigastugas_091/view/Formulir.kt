@@ -2,7 +2,10 @@ package com.example.questnavigastugas_091.view
 
 
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.verticalScroll
@@ -10,7 +13,10 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextField
+import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -66,5 +72,37 @@ fun FormulirIsian(onDataSubmitted: (DataPeserta)-> Unit){
                     .verticalScroll(androidx.compose.foundation.rememberScrollState())
                     .imePadding()
             ) {
+                Text(stringResource(R.string.label_nama_lengkap), fontWeight = FontWeight.Bold, fontSize = textSizeLabel.value.sp)
+                Spacer(Modifier.height(spacingKecil))
+                TextField(
+                    value = namaLengkap,
+                    onValueChange = { namaLengkap = it },
+                    placeholder = { Text(stringResource(R.string.hint_nama_lengkap), color = Color.LightGray) },
+                    modifier = Modifier.fillMaxWidth(),
+                    singleLine = true,
+                    colors = TextFieldDefaults.colors(
+                        focusedContainerColor = Color.White,
+                        unfocusedContainerColor = Color.White,
+                        focusedIndicatorColor = Color.Black,
+                        unfocusedIndicatorColor = Color.LightGray,
+                        cursorColor = Color.Black
+                    ),
+                )
+                Spacer(Modifier.height(spacingMedium))
 
+
+                Text(stringResource(R.string.label_jenis_kelamin), fontWeight = FontWeight.Bold, fontSize = textSizeLabel.value.sp)
+                Spacer(Modifier.height(spacingKecil))
+                Column(Modifier.fillMaxWidth()) {
+                    jenisKelaminOptions.forEach { text ->
+                        RadioOptionItem(
+                            text = text,
+                            selected = (text == jenisKelamin),
+                            onSelect = { jenisKelamin = text },
+                            primaryColor = Color.Red,
+                            fontSize = dimensionResource(R.dimen.text_size_radio_button).value.sp
+                        )
+                    }
+                }
+                Spacer(Modifier.height(spacingMedium))
 
