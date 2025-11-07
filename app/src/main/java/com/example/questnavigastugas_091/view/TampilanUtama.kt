@@ -82,7 +82,12 @@ fun TampilanUtama(onNavigate: () -> Unit) {
                     colors = ButtonDefaults.buttonColors(containerColor = Color.Black),
                     shape = RoundedCornerShape(cornerRadius)
                 ) {
-
+                    Text(
+                        stringResource(R.string.button_submit),
+                        fontSize = dimensionResource(R.dimen.text_size_tombol).value.sp,
+                        color = Color.White,
+                        fontWeight = FontWeight.SemiBold
+                    )
                 }
             }
         }
