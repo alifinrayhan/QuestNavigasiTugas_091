@@ -1,5 +1,6 @@
 package com.example.questnavigastugas_091.view
 
+import android.window.SplashScreen
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -28,6 +29,16 @@ fun DataApp() {
         navController = navController,
         startDestination = Destinasi.SPLASH
     ) {
-        composable(Destinasi.)
+        composable(Destinasi.SPLASH) {
+            SplashScreenUI(
+                onNavigate = {
+                    navController.navigate(Destinasi.FORMULIR) {
+                        popUpTo(Destinasi.SPLASH) {inclusive = true}
+
+                    }
+
+                }
+            )
+        }
     }
 }
